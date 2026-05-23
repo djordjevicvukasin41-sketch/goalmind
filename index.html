@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkBio — One link for everything</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LANDING PAGE -->
+  <div id="page-landing">
+    <nav>
+      <div class="logo">LinkBio</div>
+      <button class="btn-primary" onclick="showPage('page-editor')">Create your page →</button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">One-time payment · $4.99</span>
+        <h1>All your links,<br/>one place</h1>
+        <p>Stop paying $9/month to Linktree. Pay once and your page is yours forever.</p>
+        <button class="btn-primary btn-large" onclick="showPage('page-editor')">Get started free →</button>
+        <div class="social-proof">Trusted by 1,200+ creators worldwide</div>
+      </div>
+      <div class="hero-preview">
+        <div class="phone-frame">
+          <div class="phone-inner">
+            <div class="demo-avatar">SC</div>
+            <div class="demo-name">Sarah Chen</div>
+            <div class="demo-bio">Photographer 📸 New York</div>
+            <a class="demo-link">🛒 My online shop</a>
+            <a class="demo-link">📸 Instagram</a>
+            <a class="demo-link">📧 Contact me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Pay once</h3>
+        <p>$4.99 and your page is yours forever. No subscription, no hidden fees.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Ready in 2 minutes</h3>
+        <p>Add your name, links, and pick a color. Done.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Your unique link</h3>
+        <p>Get linkbio.app/yourname to put in your Instagram bio.</p>
+      </div>
+    </section>
+
+    <section class="compare">
+      <h2>Why LinkBio?</h2>
+      <div class="compare-table">
+        <div class="compare-col compare-us">
+          <div class="compare-header">LinkBio</div>
+          <div class="compare-price">$4.99 <span>once</span></div>
+          <div class="compare-item yes">✓ Unlimited links</div>
+          <div class="compare-item yes">✓ Custom colors</div>
+          <div class="compare-item yes">✓ No ads</div>
+          <div class="compare-item yes">✓ Yours forever</div>
+        </div>
+        <div class="compare-col compare-them">
+          <div class="compare-header">Linktree Pro</div>
+          <div class="compare-price">$9 <span>/month = $108/year</span></div>
+          <div class="compare-item yes">✓ Unlimited links</div>
+          <div class="compare-item yes">✓ Custom colors</div>
+          <div class="compare-item yes">✓ No ads</div>
+          <div class="compare-item no">✗ Pay every month</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="logo">LinkBio</div>
+      <p>Made with ❤️ for creators worldwide</p>
+    </footer>
+  </div>
+
+  <!-- EDITOR PAGE -->
+  <div id="page-editor" style="display:none">
+    <nav>
+      <div class="logo" onclick="showPage('page-landing')" style="cursor:pointer">← LinkBio</div>
+      <button class="btn-primary" onclick="showPage('page-checkout')">Publish page · $4.99 →</button>
+    </nav>
+
+    <div class="editor-layout">
+      <div class="editor-panel">
+        <h2>Edit your profile</h2>
+
+        <div class="section-card">
+          <label>Name or username</label>
+          <input type="text" id="inp-name" value="Sarah Chen" oninput="updatePreview()" />
+          <label>Short bio</label>
+          <input type="text" id="inp-bio" value="Photographer 📸 New York" oninput="updatePreview()" />
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <span>Links</span>
+            <button class="btn-add" onclick="addLink()">+ Add</button>
+          </div>
+          <div id="links-list">
+            <div class="link-item">
+              <span class="drag-handle">⠿</span>
+              <input type="text" value="🛒  My online shop" oninput="updatePreview()" />
+              <button class="btn-remove" onclick="removeLink(this)">✕</button>
+            </div>
+            <div class="link-item">
+              <span class="drag-handle">⠿</span>
+              <input type="text" value="📸  Instagram" oninput="updatePreview()" />
+              <button class="btn-remove" onclick="removeLink(this)">✕</button>
+            </div>
+            <div class="link-item">
+              <span class="drag-handle">⠿</span>
+              <input type="text" value="📧  Contact me" oninput="updatePreview()" />
+              <button class="btn-remove" onclick="removeLink(this)">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <label>Button color</label>
+          <div class="color-picker" id="color-picker">
+            <div class="color-swatch active" data-color="#1a1a1a" style="background:#1a1a1a" onclick="selectColor(this)"></div>
+            <div class="color-swatch" data-color="#7F77DD" style="background:#7F77DD" onclick="selectColor(this)"></div>
+            <div class="color-swatch" data-color="#1D9E75" style="background:#1D9E75" onclick="selectColor(this)"></div>
+            <div class="color-swatch" data-color="#D85A30" style="background:#D85A30" onclick="selectColor(this)"></div>
+            <div class="color-swatch" data-color="#D4537E" style="background:#D4537E" onclick="selectColor(this)"></div>
+            <div class="color-swatch" data-color="#378ADD" style="background:#378ADD" onclick="selectColor(this)"></div>
+            <div class="color-swatch" data-color="#BA7517" style="background:#BA7517" onclick="selectColor(this)"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-large btn-full" onclick="showPage('page-checkout')">
+          Publish page · $4.99 →
+        </button>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-label">Live preview</div>
+        <div class="phone-frame">
+          <div class="phone-inner" id="preview-inner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="page-checkout" style="display:none">
+    <nav>
+      <div class="logo" onclick="showPage('page-editor')" style="cursor:pointer">← Back</div>
+    </nav>
+
+    <div class="checkout-layout">
+      <div class="checkout-card">
+        <h2>Complete your purchase</h2>
+        <div class="order-summary">
+          <div class="order-row">
+            <span>LinkBio — Lifetime access</span>
+            <span>$4.99</span>
+          </div>
+          <div class="order-row muted">
+            <span>No monthly fees</span>
+            <span>$0/mo</span>
+          </div>
+          <div class="order-divider"></div>
+          <div class="order-row bold">
+            <span>Total</span>
+            <span>$4.99</span>
+          </div>
+        </div>
+
+        <div class="payment-form">
+          <label>Email address</label>
+          <input type="email" placeholder="you@email.com" id="checkout-email" />
+
+          <label>Choose your URL</label>
+          <div class="url-input-wrap">
+            <span class="url-prefix">linkbio.app/</span>
+            <input type="text" placeholder="yourname" id="checkout-slug" />
+          </div>
+
+          <div class="stripe-placeholder">
+            <div class="stripe-label">Card payment</div>
+            <div class="stripe-mock">
+              <input type="text" placeholder="Card number" />
+              <div class="stripe-row">
+                <input type="text" placeholder="MM/YY" />
+                <input type="text" placeholder="CVC" />
+              </div>
+            </div>
+            <div class="stripe-note">🔒 Secure payment via Stripe</div>
+          </div>
+
+          <button class="btn-primary btn-large btn-full btn-pay" onclick="showPage('page-success')">
+            Pay $4.99 and publish →
+          </button>
+        </div>
+      </div>
+
+      <div class="checkout-preview">
+        <div class="preview-label">Your page</div>
+        <div class="phone-frame phone-small">
+          <div class="phone-inner" id="checkout-preview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS PAGE -->
+  <div id="page-success" style="display:none">
+    <div class="success-layout">
+      <div class="success-icon">🎉</div>
+      <h1>Your page is live!</h1>
+      <p>Your link is ready:</p>
+      <div class="success-url">linkbio.app/<span id="success-slug">yourname</span></div>
+      <p class="success-note">Copy this link and paste it into your Instagram bio.</p>
+      <button class="btn-primary btn-large" onclick="copyLink()">Copy link →</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
